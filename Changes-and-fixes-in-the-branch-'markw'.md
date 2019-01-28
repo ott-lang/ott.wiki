@@ -37,7 +37,7 @@ output data (types).
 
 There are two possible approaches to fix this:
 * Break up the list form l_t_T_list into separate lists and use zip<N> to zip them up when required. Each list can then either be input or output moded. The problem with this is that we need n-nary versions of List.list_all; there is
-List.list_all2 but there are restrictions on this that can be stepped around. However this requires some Isabelle expertise to thread your way to a solutions
+List.list_all2 but there are restrictions and this requires some Isabelle expertise to thread your way to a solutions
 
 * Add auxiliary rules for Nil and Cons cases. For the above example then we would write a version of the typing 
 rules that would take a list of terms and list of types:
@@ -54,7 +54,7 @@ infer_t_list G t_list T_list
 ------------------------------ :: Cons
 infer_t_list G (t # t_list) (T # T_list)
 ```
-and then use infer_t_list in the typing rule for records.
+(this phantom Ott grammar rules for t_list and T_list) and then use infer_t_list in the typing rule for records.
 An advantage of this rewriting approach is that we can hand-rewrite existing Ott files and check in Isabelle
 if the required mode checking works.
 
